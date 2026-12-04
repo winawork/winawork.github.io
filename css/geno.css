@@ -167,6 +167,18 @@ em{font-size: inherit;}
     display: flex;
     background-color: transparent;
     border: none;}
+.diet_float .float_btn.img{position: relative; width: 100%;}
+.diet_float .float_btn.img img + img{position: absolute;
+    top: 0;
+    left: 0;
+    animation: diet-float-fade 2s ease-in-out infinite;}
+@keyframes diet-float-fade{
+    0%, 100%{opacity: 0;}
+    50%{opacity: 1;}
+}
+@media (prefers-reduced-motion: reduce){
+    .diet_float .float_btn.img img + img{animation: none; opacity: 0;}
+}
 .float_con .float_btn .float_p{font-size: 2rem; color: #12691e;}
 .float_con .float_btn em{font-size: 2rem;
     color: #12691e;}

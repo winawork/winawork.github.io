@@ -1225,10 +1225,24 @@ em.point_color{color: #e65a1e;}
     font-weight: 400;
     color: #777;
 }
+.vod_cover{position: absolute;
+    bottom: 30%;
+    left: 0;}
+.po_re{position: relative;}
+.vod_ref{position: absolute;
+    bottom: 14px;
+    font-size: 14px;
+    color: #e6e6e6;
+    text-align: center;
+    width: 100%;}
 
-
-
-
+.inbody_box{height: 50px;
+    overflow: hidden;
+    display: flex;}
+.inbody_ttl{height: 100%;}
+.inbody_roll{height: 100%;}
+.inbody_box *{width: initial !important;
+    height: 100%;}
 
 
 

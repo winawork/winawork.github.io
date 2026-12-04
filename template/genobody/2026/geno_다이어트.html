@@ -16,7 +16,28 @@
         $(function () {
 
             $.initView = function () {
-
+                $('.inbody_slide_wrap').each(function () {
+                    var slide = $(this).find('.inbody_slide')[0];
+                    $(this).find('.inbody_slide_btn').on('click', function () {
+                        var direction = $(this).hasClass('next') ? 1 : -1;
+                        var count = slide.children.length;
+                        var current = Math.round(slide.scrollLeft / slide.clientWidth);
+                        var target = (current + direction + count) % count;
+                        slide.scrollTo({ left: target * slide.clientWidth, behavior: 'smooth' });
+                    });
+                });
+                $('.diet_review_wrap').each(function () {
+                    var slide = $(this).find('.diet_review_slide')[0];
+                    var buttons = $(this).find('.inbody_slide_btn');
+                    buttons.prop('hidden', slide.children.length < 2);
+                    buttons.on('click', function () {
+                        var direction = $(this).hasClass('next') ? 1 : -1;
+                        var count = slide.children.length;
+                        var current = Math.round(slide.scrollLeft / slide.clientWidth);
+                        var target = (current + direction + count) % count;
+                        slide.scrollTo({ left: target * slide.clientWidth, behavior: 'smooth' });
+                    });
+                });
             };
             $.initView();
 
@@ -59,7 +80,7 @@
                                     <video class="com_img" src="https://winawork.github.io/images/geno/2026/diet/main_vod.mp4" poster="https://winawork.github.io/images/geno/2026/diet/diet_01.png" muted loop autoplay></video>
                                     <!-- <img class="com_img cover" src="https://winawork.github.io/images/geno/2026/diet/diet_01_cover.jpg"> -->
                                      <div class="vod_cover">
-                                        <img class="com_img sa sa-up" src="https://winawork.github.io/images/geno/2026/diet/diet_03.png"> 
+                                        <img class="com_img" src="https://winawork.github.io/images/geno/2026/diet/diet_03.png"> 
                                      </div>
                                      <p class="vod_ref">*실제 고객 감량 사례 · 결과는 개인마다 다릅니다.</p>
                                 </div>
@@ -76,97 +97,72 @@
                                 </div>
                             </div>
                             
-
- 
-                            <img class="com_img sa sa-up" src="https://cdn.imweb.me/thumbnail/20251118/d2b094145d97c.jpg">
-                            <img class="com_img sa sa-up" src="https://winawork.github.io/images/geno/geno_0924_24.jpg">  
-                            
-                            <!-- Kakao Maps SDK -->
-                            <script
-                                type="text/javascript"
-                                src="//dapi.kakao.com/v2/maps/sdk.js?appkey=817245a2c8d4c6dba8b8da968cfd09cc&libraries=services">
-                            </script>
-
-                            <!-- 카카오 지도 -->
-                            <div class="map_box">
-                                <div class="kakao_map" id="kakao_map"></div>
-                                <div class="map_address">인천광역시 연수구 첨단대로 40 B동 803호<br>
-                                    <span>(에스파이브시티)</span>
+                            <div class="inbody_slide_wrap">
+                            <div class="inbody_slide" id="inbody-slide">
+                                <div class="unit">
+                                    <img class="com_img sa sa-up" src="https://winawork.github.io/images/geno/2026/diet/inbody_01.png">
+                                </div>
+                                <div class="unit">
+                                    <img class="com_img sa sa-up" src="https://winawork.github.io/images/geno/2026/diet/inbody_02.png">
                                 </div>
                             </div>
+                            <button class="inbody_slide_btn prev" type="button" aria-label="이전 인바디 보기" aria-controls="inbody-slide"></button>
+                            <button class="inbody_slide_btn next" type="button" aria-label="다음 인바디 보기" aria-controls="inbody-slide"></button>
+                            </div>
 
-                            <script>
-                                $(window).on('load', function () {
+                            <div class="diet_graph">
+                                <img class="com_img sa sa-up" src="https://winawork.github.io/images/geno/2026/diet/diet_07.png">
+                                <img class="com_img sa sa-up" src="https://winawork.github.io/images/geno/2026/diet/diet_08.png">
+                                <img class="com_img sa sa-up" src="https://winawork.github.io/images/geno/2026/diet/diet_09.png">
+                            </div>
 
-                                    var mapContainer = document.getElementById('kakao_map');
+                            <img class="com_img sa sa-up" src="https://winawork.github.io/images/geno/2026/diet/diet_10.png">
+                            <img class="com_img sa sa-up" src="https://winawork.github.io/images/geno/2026/diet/diet_11.png">
+                            <img class="com_img sa sa-up" src="https://winawork.github.io/images/geno/2026/diet/diet_12.png">
+                            <img class="com_img sa sa-up" src="https://winawork.github.io/images/geno/2026/diet/diet_13.png">
 
-                                    var mapOption = {
-                                        center: new kakao.maps.LatLng(37.3825, 126.6565),
-                                        level: 3
-                                    };
-
-                                    var map = new kakao.maps.Map(mapContainer, mapOption);
-
-                                    // 장소 검색
-                                    var ps = new kakao.maps.services.Places();
-
-                                    ps.keywordSearch('제노바디 송도점', function(data, status) {
-
-                                        if (status === kakao.maps.services.Status.OK && data.length > 0) {
-
-                                            var place = data[0];
-
-                                            var position = new kakao.maps.LatLng(
-                                                place.y,
-                                                place.x
-                                            );
-
-                                            // 지도 중심 이동
-                                            map.setCenter(position);
-
-                                            // 마커
-                                            var marker = new kakao.maps.Marker({
-                                                position: position
-                                            });
-
-                                            marker.setMap(map);
-
-                                            // 클릭 가능한 인포윈도우
-                                            var content =
-                                                '<div style="' +
-                                                    'padding:12px 16px;' +
-                                                    'font-size:14px;' +
-                                                    'line-height:1.5;' +
-                                                    'white-space:nowrap;' +
-                                                '">' +
-                                                    '<strong>제노바디 송도점</strong><br>' +
-                                                    '<span style="font-size:12px;color:#777;">' +
-                                                        (place.road_address_name || place.address_name) +
-                                                    '</span>' +
-                                                '</div>';
-
-                                            var infowindow = new kakao.maps.InfoWindow({
-                                                content: content
-                                            });
-
-                                            infowindow.open(map, marker);
-
-                                            // 마커 클릭 시 카카오맵 상세페이지
-                                            kakao.maps.event.addListener(marker, 'click', function () {
-                                                if (place.place_url) {
-                                                    window.open(place.place_url, '_blank');
-                                                }
-                                            });
-                                        }
-
-                                    });
-
-                                });
-                            </script>
-
-
+                            <img class="com_img sa sa-up" src="https://winawork.github.io/images/geno/2026/diet/diet_14.png">
+                            <img class="com_img sa sa-up" src="https://winawork.github.io/images/geno/2026/diet/diet_15.png">
+                            <img class="com_img sa sa-up" src="https://winawork.github.io/images/geno/2026/diet/diet_16.png">
                             
-                            
+                            <!-- 리뷰 -->
+                            <img class="com_img sa sa-up" src="https://winawork.github.io/images/geno/2026/diet/diet_17.png">
+                            <div class="diet_review_wrap">
+                                <div class="diet_review_slide" id="diet-review-slide" aria-label="고객 리뷰">
+                                    <article class="diet_review_card">
+                                        <div class="diet_review_meta">
+                                            <span class="diet_review_stars" aria-label="별점 5점">★★★★★</span>
+                                            <span class="diet_review_author">R******</span>
+                                        </div>
+                                        <h3>6개월 만에 16~17kg 감량</h3>
+                                        <p>올해 3월, 인생 최고 몸무게를 찍고 제노바디와 함께 다이어트를 시작했어요! 6개월 동안 원장님의 피드백과 함께 운동, 식단, 꾸준한 관리로 16~17kg을 감량했습니다. 2개월 정도 유지기를 갖고 다시 원장님을 믿고 조금 더 욕심내 보기로 했어요!</p>
+                                    </article>
+                                    <!-- 추가 리뷰 입력 전까지 사용하는 더미 카드 -->
+                                    <article class="diet_review_card">
+                                        <div class="diet_review_meta">
+                                            <span class="diet_review_stars" aria-label="별점 5점">★★★★★</span>
+                                            <span class="diet_review_author">R******</span>
+                                        </div>
+                                        <h3>6개월 만에 16~17kg 감량</h3>
+                                        <p>올해 3월, 인생 최고 몸무게를 찍고 제노바디와 함께 다이어트를 시작했어요! 6개월 동안 원장님의 피드백과 함께 운동, 식단, 꾸준한 관리로 16~17kg을 감량했습니다. 2개월 정도 유지기를 갖고 다시 원장님을 믿고 조금 더 욕심내 보기로 했어요!</p>
+                                    </article>
+                                </div>
+                                <button class="inbody_slide_btn prev" type="button" aria-label="이전 리뷰 보기" aria-controls="diet-review-slide" hidden></button>
+                                <button class="inbody_slide_btn next" type="button" aria-label="다음 리뷰 보기" aria-controls="diet-review-slide" hidden></button>
+                            </div>
+
+                            <div class="geno_proc">
+                                <img class="com_img sa sa-up" src="https://winawork.github.io/images/geno/2026/diet/diet_18.png">
+                                <img class="com_img sa sa-up" src="https://winawork.github.io/images/geno/2026/diet/diet_19.png">
+                                <img class="com_img sa sa-up" src="https://winawork.github.io/images/geno/2026/diet/diet_20.png">
+                                <img class="com_img sa sa-up" src="https://winawork.github.io/images/geno/2026/diet/diet_21.png">
+                            </div>
+
+                            <img class="com_img sa sa-up" src="https://winawork.github.io/images/geno/2026/diet/diet_22.png">
+
+                            <img class="com_img sa sa-up" src="https://winawork.github.io/images/geno/2026/diet/diet_23.png">
+ 
+                            <img class="com_img sa sa-up" src="https://winawork.github.io/images/geno/geno_0924_24.jpg">  
 
                             <div class="form_bottom"></div>
 

@@ -1227,7 +1227,15 @@ em.point_color{color: #e65a1e;}
 }
 .vod_cover{position: absolute;
     bottom: 30%;
-    left: 0;}
+    left: 0;
+    animation: vod-cover-fade 3s ease-in-out infinite;}
+@keyframes vod-cover-fade{
+    0%, 100%{opacity: 1;}
+    50%{opacity: 0;}
+}
+@media (prefers-reduced-motion: reduce){
+    .vod_cover{animation: none;}
+}
 .po_re{position: relative;}
 .vod_ref{position: absolute;
     bottom: 14px;
@@ -1243,8 +1251,79 @@ em.point_color{color: #e65a1e;}
 .inbody_roll{height: 100%;}
 .inbody_box *{width: initial !important;
     height: 100%;}
-
-
+.inbody_slide_wrap{position: relative;}
+.inbody_slide{display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;}
+.inbody_slide::-webkit-scrollbar{display: none;}
+.inbody_slide .unit{flex: 0 0 100%;
+    scroll-snap-align: start;}
+.inbody_slide_btn{position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, .45);
+    color: #fff;
+    cursor: pointer;
+    margin-top: -20px;}
+.inbody_slide_btn::after{content: '';
+    display: block;
+    width: 10px;
+    height: 10px;
+    margin: auto;
+    border-top: 2px solid currentColor;
+    border-right: 2px solid currentColor;}
+.inbody_slide_btn.prev::after{transform: translateX(2px) rotate(-135deg);}
+.inbody_slide_btn.next::after{transform: translateX(-2px) rotate(45deg);}
+.inbody_slide_btn.prev{left: 10px;}
+.inbody_slide_btn.next{right: 10px;}
+.inbody_slide_btn[hidden]{display: none;}
+.diet_review_wrap{position: relative;
+    width: 100%;
+    box-sizing: border-box;
+    container-type: inline-size;
+    padding: 0 4.5% 6%;
+    background: #fff;}
+.diet_review_slide{display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;}
+.diet_review_slide::-webkit-scrollbar{display: none;}
+.diet_review_card{flex: 0 0 100%;
+    box-sizing: border-box;
+    padding: 7% 6.5% 8%;
+    border: 1px solid #dedede;
+    border-radius: clamp(10px, 2.6cqw, 24px);
+    background: #fff;
+    scroll-snap-align: start;}
+.diet_review_meta{display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8%;}
+.diet_review_stars{color: #fa3326;
+    font-size: clamp(16px, 4.8cqw, 46px);
+    letter-spacing: .04em;
+    line-height: 1;}
+.diet_review_author{color: #888;
+    font-size: clamp(12px, 2.9cqw, 28px);}
+.diet_review_card h3{margin: 0 0 3%;
+    color: #191919;
+    font-size: clamp(18px, 4.7cqw, 48px);
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: -.06em;}
+.diet_review_card p{margin: 0;
+    color: #555;
+    font-size: clamp(15px, 4.4cqw, 44px);
+    line-height: 1.8;
+    letter-spacing: -.06em;
+    word-break: keep-all;}
+.diet_graph{background-color: #f5f5f5;}
+.geno_proc{background-color: #1a1a1a;}
 
 
 

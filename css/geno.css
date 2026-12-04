@@ -1245,20 +1245,37 @@ em.point_color{color: #e65a1e;}
     width: 100%;}
 
 .inbody_box{height: 50px;
+    width: 100%;
     overflow: hidden;
     display: flex;}
-.inbody_ttl{height: 100%;}
-.inbody_roll{height: 100%;}
-.inbody_box *{width: initial !important;
+.inbody_ttl{height: 100%; flex: none;}
+.inbody_roll{height: 100%; flex: 1; min-width: 0; overflow: hidden;}
+.inbody_roll_track{display: flex;
+    width: max-content;
+    height: 100%;
+    animation: inbody-roll-left 30s linear infinite;}
+.land_cont .in .inbody_box img{width: auto;
+    max-width: none;
     height: 100%;}
-.inbody_slide_wrap{position: relative;}
+@keyframes inbody-roll-left{
+    to{transform: translateX(-50%);}
+}
+@media (prefers-reduced-motion: reduce){
+    .inbody_roll_track{animation: none;}
+}
+.inbody_slide_wrap{margin-top: 40px;
+    margin-bottom: 80px;}
+.slide_content{position: relative;}
 .inbody_slide{display: flex;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
-    scrollbar-width: none;}
+    scrollbar-width: none;
+    }
 .inbody_slide::-webkit-scrollbar{display: none;}
 .inbody_slide .unit{flex: 0 0 100%;
-    scroll-snap-align: start;}
+    scroll-snap-align: start;
+    padding: 0 5%;
+    box-sizing: border-box;}
 .inbody_slide_btn{position: absolute;
     top: 50%;
     transform: translateY(-50%);
@@ -1268,8 +1285,7 @@ em.point_color{color: #e65a1e;}
     border-radius: 50%;
     background: rgba(0, 0, 0, .45);
     color: #fff;
-    cursor: pointer;
-    margin-top: -20px;}
+    cursor: pointer;}
 .inbody_slide_btn::after{content: '';
     display: block;
     width: 10px;
@@ -1286,8 +1302,13 @@ em.point_color{color: #e65a1e;}
     width: 100%;
     box-sizing: border-box;
     container-type: inline-size;
-    padding: 0 4.5% 6%;
-    background: #fff;}
+    padding: 0 5% 0;
+    background: #fff;
+    margin-bottom: 80px;
+    margin-top: 20px;}
+.diet_review_wrap .inbody_slide_btn.prev{left: calc(10px - 5.5556%);}
+.diet_review_wrap .inbody_slide_btn.next{right: calc(10px - 5.5556%);}
+
 .diet_review_slide{display: flex;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
@@ -1304,10 +1325,10 @@ em.point_color{color: #e65a1e;}
     align-items: center;
     justify-content: space-between;
     margin-bottom: 8%;}
-.diet_review_stars{color: #fa3326;
-    font-size: clamp(16px, 4.8cqw, 46px);
-    letter-spacing: .04em;
-    line-height: 1;}
+.diet_review_stars{display: block;
+    width: clamp(80px, 24cqw, 230px);
+    aspect-ratio: 300 / 58;
+    background: url('../images/geno/2026/diet/star.png') left center / 20% 100% repeat-x;}
 .diet_review_author{color: #888;
     font-size: clamp(12px, 2.9cqw, 28px);}
 .diet_review_card h3{margin: 0 0 3%;

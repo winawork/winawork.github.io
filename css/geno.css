@@ -171,7 +171,7 @@ em{font-size: inherit;}
 .diet_float .float_btn.img img + img{position: absolute;
     top: 0;
     left: 0;
-    animation: diet-float-fade .2s ease-in-out infinite;}
+    animation: diet-float-fade 2s ease-in-out infinite;}
 @keyframes diet-float-fade{
     0%, 100%{opacity: 0;}
     50%{opacity: 1;}
@@ -1364,7 +1364,8 @@ em.point_color{color: #e65a1e;}
     margin-bottom: 5px;
     background-color: #f5f5f5;
     padding: 10px;
-    color: #1a1a1a;}
+    color: #1a1a1a;
+    margin: 0 5%;}
 
 
 

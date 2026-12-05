@@ -171,7 +171,7 @@ em{font-size: inherit;}
 .diet_float .float_btn.img img + img{position: absolute;
     top: 0;
     left: 0;
-    animation: diet-float-fade 2s ease-in-out infinite;}
+    animation: diet-float-fade .2s ease-in-out infinite;}
 @keyframes diet-float-fade{
     0%, 100%{opacity: 0;}
     50%{opacity: 1;}
@@ -1357,7 +1357,10 @@ em.point_color{color: #e65a1e;}
     word-break: keep-all;}
 .diet_graph{background-color: #f5f5f5;}
 .geno_proc{background-color: #1a1a1a;}
-
+.inbody_ttl_02{text-align: center;
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 10px;}
 
 
 

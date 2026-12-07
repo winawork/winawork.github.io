@@ -103,10 +103,36 @@ $(function () {
 
 	
 
+	$.geno_diet_slides = function () {
+		$('.inbody_slide_wrap').each(function () {
+			var slide = $(this).find('.inbody_slide')[0];
+			$(this).find('.inbody_slide_btn').on('click', function () {
+				var direction = $(this).hasClass('next') ? 1 : -1;
+				var count = slide.children.length;
+				var current = Math.round(slide.scrollLeft / slide.clientWidth);
+				var target = (current + direction + count) % count;
+				slide.scrollTo({ left: target * slide.clientWidth, behavior: 'smooth' });
+			});
+		});
+		$('.diet_review_wrap').each(function () {
+			var slide = $(this).find('.diet_review_slide')[0];
+			var buttons = $(this).find('.inbody_slide_btn');
+			buttons.prop('hidden', slide.children.length < 2);
+			buttons.on('click', function () {
+				var direction = $(this).hasClass('next') ? 1 : -1;
+				var count = slide.children.length;
+				var current = Math.round(slide.scrollLeft / slide.clientWidth);
+				var target = (current + direction + count) % count;
+				slide.scrollTo({ left: target * slide.clientWidth, behavior: 'smooth' });
+			});
+		});
+	};
+
 	$.initView = function () {
 		$.float_btn();
 		$.utm_set_meta();
 		$.geno_review_2026();
+		$.geno_diet_slides();
 
 	};
 	$.initView();

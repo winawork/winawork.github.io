@@ -1260,6 +1260,7 @@ em.point_color{color: #e65a1e;}
     width: 100%;
     overflow: hidden;
     display: flex;}
+.inbody_box.show{display: flex !important;}
 .inbody_ttl{height: 100%; flex: none;}
 .inbody_roll{height: 100%; flex: 1; min-width: 0; overflow: hidden;}
 .inbody_roll_track{display: flex;
@@ -1340,7 +1341,7 @@ em.point_color{color: #e65a1e;}
 .diet_review_stars{display: block;
     width: clamp(80px, 24cqw, 230px);
     aspect-ratio: 300 / 58;
-    background: url('../images/geno/2026/diet/star.png') left center / 20% 100% repeat-x;}
+    background: url('https://winawork.github.io/images/geno/2026/diet/star.png') left center / 20% 100% repeat-x;}
 .diet_review_author{color: #888;
     font-size: clamp(12px, 2.9cqw, 28px);}
 .diet_review_card h3{margin: 0 0 3%;

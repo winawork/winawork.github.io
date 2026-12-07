@@ -11,51 +11,6 @@
     <script src="/js/jquery-3.5.1.min.js"></script>
     <script src="/js/geno.js"></script>
 
-    <script>
-
-        $(function () {
-
-            $.initView = function () {
-                $('.inbody_slide_wrap').each(function () {
-                    var slide = $(this).find('.inbody_slide')[0];
-                    $(this).find('.inbody_slide_btn').on('click', function () {
-                        var direction = $(this).hasClass('next') ? 1 : -1;
-                        var count = slide.children.length;
-                        var current = Math.round(slide.scrollLeft / slide.clientWidth);
-                        var target = (current + direction + count) % count;
-                        slide.scrollTo({ left: target * slide.clientWidth, behavior: 'smooth' });
-                    });
-                });
-                $('.diet_review_wrap').each(function () {
-                    var slide = $(this).find('.diet_review_slide')[0];
-                    var buttons = $(this).find('.inbody_slide_btn');
-                    buttons.prop('hidden', slide.children.length < 2);
-                    buttons.on('click', function () {
-                        var direction = $(this).hasClass('next') ? 1 : -1;
-                        var count = slide.children.length;
-                        var current = Math.round(slide.scrollLeft / slide.clientWidth);
-                        var target = (current + direction + count) % count;
-                        slide.scrollTo({ left: target * slide.clientWidth, behavior: 'smooth' });
-                    });
-                });
-            };
-            $.initView();
-
-        })
-
-        // $(window).on('load', function(){
-        //     $('.review_slide').slick({
-        //         dots: true,
-        //         infinite: true,
-        //         speed: 300,
-        //         slidesToShow: 1,
-        //         adaptiveHeight: true
-        //     });
-        // });
- 
-
-    </script>
-
 </head>
 <body>
     
